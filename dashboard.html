@@ -1,0 +1,585 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>STUDYCHAMP — Student Dashboard</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --bg: #080d19;
+  --panel: #101a2b;
+  --panel2: #142238;
+  --line: rgba(148,180,220,.13);
+  --text: #edf5ff;
+  --muted: #8798b2;
+  --cyan: #48e4e9;
+  --blue: #668aff;
+  --purple: #a88bff;
+  --green: #5de0b0;
+  --orange: #ffbd75;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body {
+  background:
+    radial-gradient(ellipse at 15% 0%,rgba(58,117,208,.16),transparent 35%),
+    radial-gradient(ellipse at 90% 30%,rgba(129,79,218,.12),transparent 32%),
+    linear-gradient(145deg,#080d19,#0a1120 60%,#080d19);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans',sans-serif;
+  min-height: 100vh;
+}
+body:before {
+  content:"";
+  position:fixed;
+  inset:0;
+  pointer-events:none;
+  opacity:.15;
+  background-image:
+    linear-gradient(rgba(125,170,220,.08) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(125,170,220,.08) 1px,transparent 1px);
+  background-size:42px 42px;
+  mask-image:linear-gradient(to bottom,black,transparent 90%);
+}
+button { font:inherit; cursor:pointer; }
+.app { display:flex; min-height:100vh; position:relative; }
+
+/* SIDEBAR */
+.sidebar {
+  width:250px;
+  position:fixed;
+  top:0; bottom:0; left:0;
+  padding:27px 19px;
+  background:rgba(10,17,31,.88);
+  backdrop-filter:blur(22px);
+  border-right:1px solid var(--line);
+  z-index:10;
+}
+.brand {
+  display:flex; align-items:center; gap:11px;
+  padding:5px 8px 35px;
+}
+.brand-icon {
+  width:39px; height:39px; border-radius:13px;
+  display:grid; place-items:center;
+  background:linear-gradient(135deg,var(--cyan),var(--blue));
+  color:#07111d; font-size:21px; font-weight:900;
+  box-shadow:0 0 28px rgba(72,228,233,.25);
+}
+.brand-name {
+  font:700 19px 'Space Grotesk',sans-serif;
+  letter-spacing:1px;
+}
+.brand-name span { color:var(--cyan); }
+.nav-label {
+  font:500 10px 'JetBrains Mono',monospace;
+  color:#647792; letter-spacing:2px;
+  padding:0 12px 12px;
+}
+.nav { display:grid; gap:7px; }
+.nav a {
+  text-decoration:none; color:var(--muted);
+  padding:12px 13px; border-radius:12px;
+  display:flex; align-items:center; gap:13px;
+  font-size:13px; font-weight:600;
+  transition:.2s;
+}
+.nav a:hover,.nav a.active {
+  color:var(--cyan);
+  background:linear-gradient(90deg,rgba(72,228,233,.12),rgba(102,138,255,.06));
+  border:1px solid rgba(72,228,233,.12);
+}
+.nav-icon { width:19px; text-align:center; font-size:17px; }
+.sidebar-bottom {
+  position:absolute; bottom:25px; left:19px; right:19px;
+}
+.profile {
+  border:1px solid var(--line); border-radius:15px;
+  background:rgba(255,255,255,.025);
+  padding:13px; display:flex; align-items:center; gap:10px;
+}
+.avatar {
+  width:36px; height:36px; border-radius:12px;
+  display:grid; place-items:center;
+  color:#07111d; font-weight:800;
+  background:linear-gradient(135deg,var(--cyan),var(--purple));
+}
+.profile strong { font-size:12px; display:block; }
+.profile small { color:var(--muted); font-size:10px; }
+
+/* MAIN */
+.main {
+  width:calc(100% - 250px);
+  margin-left:250px;
+  padding:35px 38px 60px;
+  max-width:1700px;
+}
+.topbar {
+  display:flex; justify-content:space-between;
+  align-items:center; margin-bottom:32px;
+}
+.eyebrow {
+  color:var(--cyan); font:500 10px 'JetBrains Mono',monospace;
+  letter-spacing:2px; margin-bottom:8px;
+}
+h1 {
+  font:700 clamp(25px,3vw,35px) 'Space Grotesk',sans-serif;
+  letter-spacing:-1.2px;
+}
+.subtitle { color:var(--muted); font-size:12px; margin-top:7px; }
+.top-actions { display:flex; align-items:center; gap:10px; }
+.date-chip,.icon-button {
+  border:1px solid var(--line); background:rgba(255,255,255,.035);
+  color:var(--muted); border-radius:12px; padding:11px 14px;
+  font-size:11px;
+}
+.icon-button { font-size:16px; }
+
+/* HERO */
+.hero {
+  position:relative; overflow:hidden;
+  border:1px solid rgba(72,228,233,.19);
+  border-radius:23px; padding:28px 30px;
+  background:
+    radial-gradient(circle at 85% 25%,rgba(72,228,233,.16),transparent 28%),
+    linear-gradient(110deg,#142c42,#17203b 65%,#211c43);
+  margin-bottom:22px;
+}
+.hero:after {
+  content:"✦";
+  position:absolute; right:8%; top:-40px;
+  font-size:190px; color:rgba(72,228,233,.07);
+}
+.hero-content { position:relative; z-index:1; }
+.hero-tag {
+  display:inline-flex; align-items:center; gap:7px;
+  color:var(--cyan); font:500 10px 'JetBrains Mono',monospace;
+  letter-spacing:1px; margin-bottom:15px;
+}
+.hero h2 {
+  font:700 clamp(22px,3vw,30px) 'Space Grotesk',sans-serif;
+  max-width:570px; line-height:1.3;
+}
+.hero p { color:#aabbd1; font-size:12px; margin-top:10px; }
+.hero button {
+  margin-top:20px; border:0; border-radius:10px;
+  background:var(--cyan); color:#07111d;
+  padding:11px 17px; font-size:11px; font-weight:800;
+}
+.hero button:hover { box-shadow:0 0 25px rgba(72,228,233,.35); }
+
+/* STATS */
+.stats {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:14px; margin-bottom:22px;
+}
+.card {
+  background:linear-gradient(145deg,rgba(20,34,56,.91),rgba(13,24,41,.94));
+  border:1px solid var(--line);
+  border-radius:18px; padding:19px;
+  box-shadow:0 12px 35px rgba(0,0,0,.12);
+  transition:transform .2s,border-color .2s;
+}
+.card:hover { transform:translateY(-3px); border-color:rgba(72,228,233,.28); }
+.stat-top { display:flex; justify-content:space-between; align-items:center; }
+.stat-label { color:var(--muted); font-size:11px; font-weight:600; }
+.stat-icon {
+  width:32px; height:32px; border-radius:10px;
+  display:grid; place-items:center; font-size:15px;
+  background:rgba(72,228,233,.10);
+}
+.stat-value {
+  font:700 29px 'Space Grotesk',sans-serif;
+  margin-top:15px; letter-spacing:-1px;
+}
+.stat-foot { color:var(--muted); font-size:10px; margin-top:5px; }
+.cyan { color:var(--cyan); }
+.purple { color:var(--purple); }
+.green { color:var(--green); }
+.orange { color:var(--orange); }
+
+/* CONTENT GRID */
+.content-grid {
+  display:grid; grid-template-columns:1.35fr .85fr;
+  gap:17px; margin-bottom:18px;
+}
+.section-head {
+  display:flex; justify-content:space-between;
+  align-items:center; margin-bottom:19px;
+}
+.section-head h3 {
+  font:600 16px 'Space Grotesk',sans-serif;
+}
+.section-head span {
+  color:var(--muted); font-size:10px;
+}
+.subject { margin-bottom:19px; }
+.subject:last-child { margin-bottom:0; }
+.subject-info {
+  display:flex; justify-content:space-between;
+  align-items:center; margin-bottom:9px;
+}
+.subject-name { font-size:12px; font-weight:700; }
+.subject-percent {
+  color:var(--cyan); font:500 11px 'JetBrains Mono',monospace;
+}
+.track {
+  height:7px; border-radius:20px;
+  background:#26344a; overflow:hidden;
+}
+.fill {
+  height:100%; border-radius:20px;
+  background:linear-gradient(90deg,var(--cyan),var(--blue));
+  box-shadow:0 0 12px rgba(72,228,233,.2);
+}
+.subject-meta { color:var(--muted); font-size:10px; margin-top:7px; }
+
+/* EXAM */
+.exam-box {
+  padding:14px; border:1px solid var(--line);
+  border-radius:14px; margin-bottom:11px;
+  background:rgba(255,255,255,.02);
+}
+.exam-box:last-child { margin-bottom:0; }
+.exam-top { display:flex; justify-content:space-between; gap:8px; }
+.exam-name { font-size:12px; font-weight:700; }
+.exam-date { font-size:10px; color:var(--muted); margin-top:5px; }
+.countdown {
+  color:var(--orange); font:600 12px 'JetBrains Mono',monospace;
+  white-space:nowrap;
+}
+
+/* TASKS */
+.task-list { display:grid; gap:10px; }
+.task {
+  display:flex; align-items:center; gap:11px;
+  padding:12px; border:1px solid var(--line);
+  border-radius:12px; background:rgba(255,255,255,.02);
+}
+.task input { accent-color:var(--cyan); width:15px; height:15px; }
+.task-text { flex:1; font-size:11px; font-weight:600; }
+.task.done .task-text { text-decoration:line-through; color:#71819a; }
+.task small { color:var(--muted); font-size:9px; }
+.add-row { display:flex; gap:8px; margin-top:14px; }
+.add-row input {
+  min-width:0; flex:1; border:1px solid var(--line);
+  border-radius:10px; background:#0b1525;
+  padding:11px; color:var(--text); outline:none;
+  font:12px 'Plus Jakarta Sans',sans-serif;
+}
+.add-row input:focus { border-color:var(--cyan); }
+.add-row button {
+  border:0; border-radius:10px; padding:0 15px;
+  color:#07111d; background:var(--cyan); font-weight:800;
+}
+
+/* TIMER */
+.timer-card {
+  text-align:center;
+  background:
+    radial-gradient(circle at 50% 50%,rgba(72,228,233,.09),transparent 55%),
+    linear-gradient(145deg,rgba(20,34,56,.95),rgba(13,24,41,.95));
+}
+.timer-ring {
+  width:170px; height:170px; border-radius:50%;
+  margin:18px auto;
+  display:grid; place-items:center;
+  border:5px solid rgba(72,228,233,.2);
+  box-shadow:0 0 0 8px rgba(72,228,233,.035),0 0 35px rgba(72,228,233,.10);
+  position:relative;
+}
+.timer-ring:before {
+  content:""; position:absolute; inset:7px;
+  border:1px dashed rgba(72,228,233,.23); border-radius:50%;
+}
+.timer-time {
+  font:600 37px 'JetBrains Mono',monospace;
+  letter-spacing:-2px;
+}
+.timer-caption {
+  color:var(--muted); font:10px 'JetBrains Mono',monospace;
+  letter-spacing:2px; margin-top:5px;
+}
+.timer-controls { display:flex; justify-content:center; gap:9px; }
+.timer-controls button {
+  padding:10px 17px; border-radius:10px;
+  border:1px solid var(--line);
+  background:#192b43; color:var(--text);
+  font-size:11px; font-weight:700;
+}
+.timer-controls .primary {
+  color:#07111d; background:var(--cyan); border-color:var(--cyan);
+}
+.timer-note { color:var(--muted); font-size:10px; margin-top:15px; }
+
+/* BOTTOM */
+.bottom-grid {
+  display:grid; grid-template-columns:1fr 1fr; gap:17px;
+}
+.quote {
+  font:500 16px 'Space Grotesk',sans-serif;
+  line-height:1.6; color:#dceaff;
+}
+.quote-by {
+  margin-top:14px; color:var(--cyan);
+  font:10px 'JetBrains Mono',monospace;
+}
+.week-days {
+  display:grid; grid-template-columns:repeat(7,1fr);
+  gap:8px; margin-top:18px;
+}
+.day { text-align:center; }
+.day-bar {
+  height:66px; display:flex; align-items:end;
+  justify-content:center; margin-bottom:8px;
+}
+.day-bar span {
+  width:12px; border-radius:8px;
+  background:linear-gradient(to top,var(--blue),var(--cyan));
+  opacity:.8;
+}
+.day small { color:var(--muted); font-size:9px; }
+footer {
+  text-align:center; color:#52637c;
+  font:9px 'JetBrains Mono',monospace;
+  letter-spacing:1px; padding:35px 0 0;
+}
+
+/* MOBILE */
+.mobile-nav { display:none; }
+@media(max-width:1050px) {
+  .main { padding:28px 24px 50px; }
+  .stats { grid-template-columns:repeat(2,1fr); }
+}
+@media(max-width:760px) {
+  .sidebar { display:none; }
+  .main { width:100%; margin:0; padding:25px 17px 100px; }
+  .topbar { align-items:flex-start; }
+  .date-chip { display:none; }
+  .top-actions { gap:5px; }
+  .content-grid,.bottom-grid { grid-template-columns:1fr; }
+  .hero { padding:23px 20px; }
+  .hero:after { right:-8%; }
+  .stats { gap:10px; }
+  .card { padding:15px; border-radius:15px; }
+  .stat-value { font-size:25px; }
+  .mobile-nav {
+    display:flex; position:fixed; bottom:0; left:0; right:0;
+    justify-content:space-around; align-items:center;
+    padding:12px 7px calc(12px + env(safe-area-inset-bottom));
+    background:rgba(9,16,29,.94);
+    border-top:1px solid var(--line);
+    backdrop-filter:blur(20px); z-index:20;
+  }
+  .mobile-nav a {
+    text-decoration:none; color:var(--muted);
+    display:grid; justify-items:center; gap:4px;
+    font-size:9px; font-weight:600;
+  }
+  .mobile-nav a span { font-size:18px; }
+  .mobile-nav a.active { color:var(--cyan); }
+}
+@media(max-width:390px) {
+  .main { padding-left:12px; padding-right:12px; }
+  .stat-value { font-size:22px; }
+  .timer-ring { width:150px; height:150px; }
+}
+</style>
+</head>
+
+<body>
+<div class="app">
+
+<aside class="sidebar">
+  <div class="brand">
+    <div class="brand-icon">✦</div>
+    <div class="brand-name">STUDY<span>CHAMP</span></div>
+  </div>
+
+  <div class="nav-label">WORKSPACE</div>
+  <nav class="nav">
+    <a class="active" href="#overview"><span class="nav-icon">⌂</span> Overview</a>
+    <a href="#subjects"><span class="nav-icon">▤</span> My Subjects</a>
+    <a href="#exams"><span class="nav-icon">◷</span> Examination</a>
+    <a href="#tasks"><span class="nav-icon">☑</span> Study Planner</a>
+    <a href="#focus"><span class="nav-icon">◉</span> Focus Room</a>
+    <a href="#analytics"><span class="nav-icon">▥</span> Analytics</a>
+  </nav>
+
+  <div class="sidebar-bottom">
+    <div class="profile">
+      <div class="avatar">S</div>
+      <div>
+        <strong>Student Account</strong>
+        <small>Your learning space</small>
+      </div>
+    </div>
+  </div>
+</aside>
+
+<main class="main" id="overview">
+
+  <header class="topbar">
+    <div>
+      <div class="eyebrow">STUDENT COMMAND CENTRE / 01</div>
+      <h1>Welcome back, Champion.</h1>
+      <p class="subtitle">Your next level starts with today's effort.</p>
+    </div>
+    <div class="top-actions">
+      <div class="date-chip" id="todayDate">LOADING DATE</div>
+      <button class="icon-button" title="Your workspace">⌘</button>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-tag">✦ YOUR POTENTIAL IS YOUR POWER</div>
+      <h2>Small progress every day creates extraordinary results.</h2>
+      <p>Stay consistent. Stay curious. Keep moving forward.</p>
+      <button onclick="document.getElementById('tasks').scrollIntoView({behavior:'smooth'})">
+        OPEN MY STUDY PLAN ↗
+      </button>
+    </div>
+  </section>
+
+  <section class="stats">
+    <div class="card">
+      <div class="stat-top"><span class="stat-label">Study Progress</span><span class="stat-icon">◈</span></div>
+      <div class="stat-value cyan">68%</div>
+      <div class="stat-foot">Example dashboard value</div>
+    </div>
+    <div class="card">
+      <div class="stat-top"><span class="stat-label">Focus Hours</span><span class="stat-icon">◉</span></div>
+      <div class="stat-value purple">24.5</div>
+      <div class="stat-foot">Example weekly total</div>
+    </div>
+    <div class="card">
+      <div class="stat-top"><span class="stat-label">Tasks Completed</span><span class="stat-icon">✓</span></div>
+      <div class="stat-value green" id="completedCount">0</div>
+      <div class="stat-foot">In this task list</div>
+    </div>
+    <div class="card">
+      <div class="stat-top"><span class="stat-label">Current Streak</span><span class="stat-icon">⚡</span></div>
+      <div class="stat-value orange">07</div>
+      <div class="stat-foot">Example streak</div>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div class="card" id="subjects">
+      <div class="section-head">
+        <h3>Subject Intelligence</h3>
+        <span>DEMO DATA</span>
+      </div>
+
+      <div class="subject">
+        <div class="subject-info"><span class="subject-name">Financial Accounting</span><span class="subject-percent">82%</span></div>
+        <div class="track"><div class="fill" style="width:82%"></div></div>
+        <div class="subject-meta">16 of 20 chapters completed</div>
+      </div>
+      <div class="subject">
+        <div class="subject-info"><span class="subject-name">Business Economics</span><span class="subject-percent">65%</span></div>
+        <div class="track"><div class="fill" style="width:65%"></div></div>
+        <div class="subject-meta">13 of 20 chapters completed</div>
+      </div>
+      <div class="subject">
+        <div class="subject-info"><span class="subject-name">Business Law</span><span class="subject-percent">48%</span></div>
+        <div class="track"><div class="fill" style="width:48%"></div></div>
+        <div class="subject-meta">8 of 17 chapters completed</div>
+      </div>
+      <div class="subject">
+        <div class="subject-info"><span class="subject-name">Business Mathematics</span><span class="subject-percent">35%</span></div>
+        <div class="track"><div class="fill" style="width:35%"></div></div>
+        <div class="subject-meta">7 of 20 chapters completed</div>
+      </div>
+    </div>
+
+    <div class="card" id="exams">
+      <div class="section-head">
+        <h3>Upcoming Examinations</h3>
+        <span>DEMO DATES</span>
+      </div>
+      <div class="exam-box">
+        <div class="exam-top">
+          <div><div class="exam-name">Financial Accounting</div><div class="exam-date">Add your actual exam date later</div></div>
+          <div class="countdown">-- DAYS</div>
+        </div>
+      </div>
+      <div class="exam-box">
+        <div class="exam-top">
+          <div><div class="exam-name">Business Economics</div><div class="exam-date">Add your actual exam date later</div></div>
+          <div class="countdown">-- DAYS</div>
+        </div>
+      </div>
+      <div class="exam-box">
+        <div class="exam-top">
+          <div><div class="exam-name">Business Law</div><div class="exam-date">Add your actual exam date later</div></div>
+          <div class="countdown">-- DAYS</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="content-grid">
+    <div class="card" id="tasks">
+      <div class="section-head">
+        <h3>Today's Mission</h3>
+        <span id="taskSummary">0 COMPLETED</span>
+      </div>
+      <div class="task-list" id="taskList">
+        <label class="task"><input type="checkbox"><span class="task-text">Revise yesterday's lecture</span><small>REVISION</small></label>
+        <label class="task"><input type="checkbox"><span class="task-text">Complete one study chapter</span><small>STUDY</small></label>
+        <label class="task"><input type="checkbox"><span class="task-text">Solve practice questions</span><small>PRACTICE</small></label>
+      </div>
+      <form class="add-row" id="taskForm">
+        <input id="taskInput" type="text" placeholder="Add a new mission..." maxlength="100" required>
+        <button type="submit">+ ADD</button>
+      </form>
+    </div>
+
+    <div class="card timer-card" id="focus">
+      <div class="section-head"><h3>Focus Room</h3><span>POMODORO</span></div>
+      <div class="timer-ring">
+        <div>
+          <div class="timer-time" id="timer">25:00</div>
+          <div class="timer-caption" id="timerLabel">DEEP FOCUS</div>
+        </div>
+      </div>
+      <div class="timer-controls">
+        <button class="primary" id="startBtn">START</button>
+        <button id="resetBtn">RESET</button>
+      </div>
+      <div class="timer-note">25 minutes of focus. One step closer to mastery.</div>
+    </div>
+  </section>
+
+  <section class="bottom-grid" id="analytics">
+    <div class="card">
+      <div class="section-head"><h3>Weekly Activity</h3><span>ILLUSTRATIVE</span></div>
+      <div class="week-days">
+        <div class="day"><div class="day-bar"><span style="height:35%"></span></div><small>MON</small></div>
+        <div class="day"><div class="day-bar"><span style="height:70%"></span></div><small>TUE</small></div>
+        <div class="day"><div class="day-bar"><span style="height:50%"></span></div><small>WED</small></div>
+        <div class="day"><div class="day-bar"><span style="height:90%"></span></div><small>THU</small></div>
+        <div class="day"><div class="day-bar"><span style="height:60%"></span></div><small>FRI</small></div>
+        <div class="day"><div class="day-bar"><span style="height:80%"></span></div><small>SAT</small></div>
+        <div class="day"><div class="day-bar"><span style="height:25%"></span></div><small>SUN</small></div>
+      </div>
+    </div>
+    <div class="card">
+      <div class="section-head"><h3>Daily Reminder</h3><span>YOUR MINDSET</span></div>
+      <div class="quote">“The secret of getting ahead is getting started.”</div>
+      <div class="quote-by">— MARK TWAIN</div>
+    </div>
+  </section>
+
+  <footer>STUDYCHAMP NEXUS · BUILD YOUR FUTURE, ONE SESSION AT A TIME</footer>
+</main>
+
+<nav class="mobile-nav">
+  <a class="active" href="#ove
