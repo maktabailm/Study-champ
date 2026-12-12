@@ -1,0 +1,373 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#17153B">
+  <title>STUDYCHAMP | Your Academic Journey</title>
+  <meta name="description" content="Plan your studies, track your exams and become a champion with STUDYCHAMP.">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    :root {
+      --navy: #17153B;
+      --purple: #7357F6;
+      --light: #F7F7FC;
+      --text: #22213B;
+      --muted: #77778D;
+      --green: #16A879;
+    }
+
+    body {
+      font-family: 'DM Sans', sans-serif;
+      background: var(--light);
+      color: var(--text);
+    }
+
+    header {
+      height: 76px;
+      padding: 0 7%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: white;
+      border-bottom: 1px solid #EEEEF5;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 23px;
+      font-weight: 800;
+      color: var(--navy);
+    }
+
+    .logo-icon {
+      background: var(--purple);
+      color: white;
+      width: 39px;
+      height: 39px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+    }
+
+    nav { display: flex; align-items: center; gap: 28px; }
+    nav a { text-decoration: none; color: #55546B; font-size: 14px; font-weight: 600; }
+
+    .btn {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--purple);
+      color: white;
+      padding: 13px 22px;
+      border-radius: 12px;
+      font-weight: 700;
+      font-size: 14px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .hero {
+      padding: 85px 7% 75px;
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      align-items: center;
+      gap: 45px;
+      background: linear-gradient(130deg, #F1EEFF, #F9F8FF 60%, #E9F8F4);
+    }
+
+    .tag {
+      display: inline-block;
+      background: #E5DFFF;
+      color: #6545D8;
+      padding: 9px 15px;
+      border-radius: 30px;
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.5px;
+      margin-bottom: 22px;
+    }
+
+    h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(42px, 5.4vw, 67px);
+      line-height: 1.08;
+      letter-spacing: -2px;
+      color: var(--navy);
+      margin-bottom: 22px;
+    }
+
+    h1 span { color: var(--purple); }
+
+    .hero-text {
+      color: var(--muted);
+      line-height: 1.8;
+      font-size: 16px;
+      max-width: 510px;
+      margin-bottom: 30px;
+    }
+
+    .hero-actions { display: flex; gap: 13px; flex-wrap: wrap; }
+
+    .secondary {
+      background: white;
+      color: var(--navy);
+      border: 1px solid #E5E2F0;
+    }
+
+    .preview {
+      background: white;
+      padding: 23px;
+      border-radius: 22px;
+      box-shadow: 0 20px 65px rgba(47, 34, 108, 0.12);
+      transform: rotate(1deg);
+    }
+
+    .preview-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 24px;
+    }
+
+    .preview-top h3 { font-family: 'Outfit'; font-size: 19px; }
+    .live { color: var(--green); font-size: 12px; font-weight: 700; }
+
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .stat {
+      background: #F6F4FF;
+      padding: 18px;
+      border-radius: 15px;
+    }
+
+    .stat:nth-child(2) { background: #EAF8F3; }
+    .stat:nth-child(3) { background: #FFF4E5; }
+    .stat:nth-child(4) { background: #EDF3FF; }
+
+    .stat small { color: var(--muted); font-size: 11px; }
+    .stat h2 { font-family: 'Outfit'; font-size: 27px; margin: 8px 0 3px; }
+    .stat p { font-size: 11px; color: var(--muted); }
+
+    .progress-box { margin-top: 17px; background: #F8F8FC; padding: 17px; border-radius: 14px; }
+    .progress-heading { display: flex; justify-content: space-between; font-size: 12px; font-weight: 700; margin-bottom: 12px; }
+    .track { height: 9px; background: #E7E4F1; border-radius: 20px; overflow: hidden; }
+    .fill { height: 100%; width: 68%; background: linear-gradient(90deg, #7357F6, #A18BFF); border-radius: 20px; }
+
+    .section { padding: 75px 7%; text-align: center; }
+    .section h2 { font-family: 'Outfit'; font-size: 35px; margin-bottom: 12px; color: var(--navy); }
+    .section-intro { color: var(--muted); max-width: 550px; margin: 0 auto 38px; line-height: 1.7; }
+
+    .features {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 20px;
+      text-align: left;
+    }
+
+    .feature {
+      padding: 25px;
+      background: white;
+      border: 1px solid #EEEEF5;
+      border-radius: 18px;
+      transition: 0.25s;
+    }
+
+    .feature:hover { transform: translateY(-5px); box-shadow: 0 12px 30px #29204A12; }
+
+    .feature-icon {
+      width: 49px;
+      height: 49px;
+      display: grid;
+      place-items: center;
+      border-radius: 14px;
+      font-size: 23px;
+      background: #F0EBFF;
+      margin-bottom: 19px;
+    }
+
+    .feature:nth-child(2) .feature-icon { background: #E6F7EF; }
+    .feature:nth-child(3) .feature-icon { background: #FFF1DF; }
+    .feature:nth-child(4) .feature-icon { background: #E8F0FF; }
+    .feature:nth-child(5) .feature-icon { background: #FCEAF2; }
+    .feature:nth-child(6) .feature-icon { background: #E5F7F8; }
+
+    .feature h3 { font-family: 'Outfit'; font-size: 19px; margin-bottom: 9px; }
+    .feature p { font-size: 13px; color: var(--muted); line-height: 1.7; }
+
+    .cta {
+      margin: 20px 7% 75px;
+      padding: 55px 25px;
+      border-radius: 23px;
+      text-align: center;
+      color: white;
+      background: linear-gradient(120deg, #201A55, #7357F6);
+    }
+
+    .cta h2 { font-family: 'Outfit'; font-size: 34px; margin-bottom: 12px; }
+    .cta p { color: #E3DFFF; margin-bottom: 25px; }
+    .cta .btn { background: white; color: var(--purple); }
+
+    footer { text-align: center; padding: 27px; color: var(--muted); font-size: 12px; }
+
+    @media(max-width: 800px) {
+      header { padding: 0 5%; height: 68px; }
+      nav { gap: 12px; }
+      nav a:not(.btn) { display: none; }
+      .hero { grid-template-columns: 1fr; padding: 58px 6%; }
+      .preview { transform: none; }
+      .features { grid-template-columns: repeat(2, 1fr); }
+      .section { padding: 60px 6%; }
+    }
+
+    @media(max-width: 480px) {
+      .logo { font-size: 19px; }
+      nav .btn { padding: 10px 13px; font-size: 12px; }
+      .hero { gap: 35px; }
+      .features { grid-template-columns: 1fr; }
+      .section h2 { font-size: 28px; }
+      .cta h2 { font-size: 27px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">🎓</div>
+    STUDYCHAMP
+  </div>
+  <nav>
+    <a href="#features">Features</a>
+    <a href="#about">About</a>
+    <a href="#start" class="btn">Get Started →</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="about">
+    <div>
+      <div class="tag">✨ YOUR ACADEMIC JOURNEY STARTS HERE</div>
+      <h1>Study smarter.<br>Become a <span>champion.</span></h1>
+      <p class="hero-text">
+        Your personal academic workspace. Organise your subjects,
+        prepare for examinations, manage study materials and
+        track every step of your progress.
+      </p>
+      <div class="hero-actions">
+        <a href="#start" class="btn">Start Your Journey →</a>
+        <a href="#features" class="btn secondary">Explore Features</a>
+      </div>
+    </div>
+
+    <div class="preview">
+      <div class="preview-top">
+        <h3>📊 Student Overview</h3>
+        <span class="live">● Dashboard Preview</span>
+      </div>
+      <div class="stats">
+        <div class="stat">
+          <small>📚 My Subjects</small>
+          <h2>06</h2>
+          <p>Your learning journey</p>
+        </div>
+        <div class="stat">
+          <small>🎯 Preparation</small>
+          <h2>68%</h2>
+          <p>Keep moving forward</p>
+        </div>
+        <div class="stat">
+          <small>📝 Questions</small>
+          <h2>125</h2>
+          <p>Practice makes progress</p>
+        </div>
+        <div class="stat">
+          <small>⏳ Study Hours</small>
+          <h2>32.5</h2>
+          <p>Time invested in learning</p>
+        </div>
+      </div>
+      <div class="progress-box">
+        <div class="progress-heading">
+          <span>Weekly study progress</span>
+          <span>68%</span>
+        </div>
+        <div class="track"><div class="fill"></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="features">
+    <h2>Everything you need to excel.</h2>
+    <p class="section-intro">
+      One organised space to manage your academic life,
+      stay consistent and achieve your goals.
+    </p>
+
+    <div class="features">
+      <div class="feature">
+        <div class="feature-icon">👤</div>
+        <h3>Student Profile</h3>
+        <p>Create your personal academic profile and organise your educational journey.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📅</div>
+        <h3>Exam Planner</h3>
+        <p>Record examinations, set dates and stay ahead of every deadline.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📖</div>
+        <h3>Study Library</h3>
+        <p>Organise PDFs, books, notes and all your study resources.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">📈</div>
+        <h3>Progress Tracker</h3>
+        <p>Monitor completed chapters, remaining syllabus and preparation.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🧠</div>
+        <h3>Revision Centre</h3>
+        <p>Build your own question bank and practise whenever you want.</p>
+      </div>
+
+      <div class="feature">
+        <div class="feature-icon">🏆</div>
+        <h3>Achievements</h3>
+        <p>Track your consistency, reach milestones and celebrate progress.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta" id="start">
+    <h2>Your goals deserve a plan.</h2>
+    <p>Start building better study habits, one day at a time.</p>
+    <a href="mailto:hello@example.com" class="btn">Coming Soon 🚀</a>
+  </section>
+</main>
+
+<footer>
+  © 2026 STUDYCHAMP. Built for students who dream big. 💜
+</footer>
+
+</body>
+</html>
+  
